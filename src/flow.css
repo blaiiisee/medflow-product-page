@@ -1,0 +1,60 @@
+.flow {
+  background:
+    radial-gradient(circle, #98cbff26 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(120deg, #103462, #12569d);
+  border-radius: 16px;
+  color: white;
+  padding: 16px 0 8px;
+}
+.flow-tools,
+.flow-tools span,
+.flow-tools button {
+  display: flex;
+  align-items: center;
+}
+.flow-tools {
+  padding: 0 5%;
+  gap: 18px;
+  font-size: 14px;
+}
+.flow-tools span {
+  gap: 7px;
+}
+.flow-tools span:before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #73e3ff;
+}
+.flow-tools span + span:before {
+  background: #ffda76;
+}
+.flow-tools button {
+  margin-left: auto;
+  border: 1px solid #ffffff70;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+}
+.flow-tools button:hover {
+  background: #ffffff25;
+}
+.flow-tools button:focus-visible {
+  outline-color: white;
+}
+.flow > svg {
+  width: 100%;
+  display: block;
+  margin-top: 8px;
+}
+@media (max-width: 420px) {
+  .flow {
+    margin-inline: -12px;
+  }
+  .flow-tools {
+    font-size: 13px;
+    gap: 10px;
+  }
+}

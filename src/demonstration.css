@@ -1,0 +1,222 @@
+.demonstration {
+  text-align: center;
+  min-height: calc(100svh - 181px);
+  padding: clamp(24px, 4vh, 64px) 5% 60px;
+  background: linear-gradient(white 18%, #f4f8ff 70%, white);
+}
+.demonstration h1 {
+  font-size: clamp(38px, 5vw, 70px);
+}
+.demonstration p {
+  margin: 16px auto 0;
+  max-width: 680px;
+  font-size: clamp(17px, 1.6vw, 21px);
+  line-height: 1.5;
+  color: #48586e;
+  text-wrap: balance;
+}
+.recording {
+  position: relative;
+  width: min(100%, 1080px, max(420px, (100svh - 330px) * 16 / 9));
+  aspect-ratio: 16/9;
+  margin: clamp(20px, 3vh, 36px) auto 32px;
+  scroll-margin-bottom: 16px;
+  border-radius: clamp(12px, 2vw, 24px);
+  overflow: hidden;
+  background: linear-gradient(160deg, #f6f9fe, #d5e6ff);
+  box-shadow: 0 12px 32px #18355218;
+}
+.recording video,
+.cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.recording video {
+  background: #111;
+}
+.cover {
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  display: grid;
+  place-items: center;
+}
+.cover:focus-visible {
+  outline-offset: -5px;
+}
+.cover:active {
+  transform: none;
+}
+.cover img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.start-video {
+  box-shadow: 0 4px 20px #12396740;
+  border: 3px solid white;
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding-left: 4px;
+  width: clamp(58px, 8vw, 88px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--blue);
+  color: white;
+  box-shadow: 0 8px 25px #104c9840;
+  transition: transform 0.25s var(--ease);
+}
+.cover:hover .start-video {
+  background: #104c98;
+  transform: scale(1.06);
+}
+.runtime {
+  font-variant-numeric: tabular-nums;
+  position: absolute;
+  bottom: 5%;
+  right: 3%;
+  background: var(--navy);
+  color: white;
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 14px;
+}
+.guide {
+  width: min(100%, 840px);
+  margin: 0 auto 32px;
+  text-align: left;
+}
+.guide h2 {
+  font-size: 25px;
+  letter-spacing: -0.025em;
+  margin-bottom: 15px;
+}
+.recording-note {
+  display: block;
+  text-align: center;
+  margin: -14px 0 32px;
+  line-height: 1.5;
+}
+.chapters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 20px;
+}
+.chapters button,
+.passages button {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 12px;
+  border-radius: 10px;
+  line-height: 1.4;
+  text-align: left;
+  color: #35455b;
+}
+.chapters span,
+.passages span {
+  flex: 0 0 5ch;
+  font-variant-numeric: tabular-nums;
+  color: #155ba9;
+  font-size: 15px;
+  font-weight: 500;
+}
+.chapters button:hover,
+.passages button:hover {
+  background: white;
+}
+.chapters button[aria-current] {
+  color: var(--navy);
+  font-weight: 500;
+  background: #dfedff;
+  box-shadow: inset 3px 0 var(--blue);
+}
+.transcript {
+  margin-top: 20px;
+  padding: 0 20px;
+  background: white;
+  border: 1px solid #dce7f6;
+  border-radius: 16px;
+}
+.transcript summary {
+  cursor: pointer;
+  padding-block: 17px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--navy);
+  font-weight: 500;
+}
+.transcript summary::-webkit-details-marker {
+  display: none;
+}
+.transcript summary svg:last-child {
+  margin-left: auto;
+}
+.transcript[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.transcript input {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  padding: 12px;
+  border: 1px solid #aabed7;
+  font: inherit;
+  margin-bottom: 8px;
+}
+.passages {
+  margin-block: 10px 16px;
+  max-height: min(46vh, 420px);
+  overflow: auto;
+  padding: 5px;
+  overscroll-behavior: contain;
+}
+.passages button {
+  width: 100%;
+}
+.passages button:hover {
+  background: #eef5ff;
+}
+.passages button:focus-visible {
+  outline-offset: -3px;
+}
+@media (min-width: 761px) and (max-height: 820px) {
+  .demonstration {
+    padding-top: 20px;
+  }
+  .demonstration h1 {
+    font-size: 46px;
+  }
+  .demonstration p {
+    font-size: 17px;
+    margin-top: 10px;
+  }
+  .recording {
+    width: min(100%, (100svh - 288px) * 16 / 9);
+  }
+}
+@media (max-width: 760px) {
+  .chapters {
+    grid-template-columns: 1fr;
+  }
+  .transcript {
+    padding: 0 12px;
+  }
+  .chapters button,
+  .passages button {
+    padding: 12px 6px;
+    gap: 6px;
+  }
+  .guide h2 {
+    font-size: 23px;
+  }
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  .recording {
+    width: min(100%, max(300px, (100svh - 116px) * 16 / 9));
+  }
+}
